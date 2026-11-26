@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hmargin=1.15in,vmargin=1.07in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{rubin}{Rubin's theorem}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\ifdefined\pdfinfo
+  \pdfinfo{/Title (Rubin-style reconstruction for mixing shifts of finite type)}
+\fi
+
+\begin{document}
+\begin{center}
+  {\LARGE Rubin-style reconstruction for\\
+   mixing shifts of finite type\par}
+\end{center}
+\vspace{0.65em}
+
+\begin{abstract}
+We formulate the reconstruction of Brix and Bruce in the form of Rubin's theorem. For nontrivial two-sided mixing shifts of finite type, every isomorphism between finite-index subgroups of the automorphism groups modulo the shift is induced by a flip conjugacy, unique up to a power of the target shift. The periodic actions of Boyle, Lind, and Rudolph give topologies for which reconstruction needs weaker extension hypotheses. A uniform extension lemma also gives exact spatiality on finite-index subgroups of positive derived terms.
+\end{abstract}
+
+\section{Rubin's theorem and its shift analogue}
+
+An action of $G\le\operatorname{Homeo}(X)$ is \emph{locally dense} if, for every open $U\subseteq X$ and every $x\in U$, the orbit of $x$ under the pointwise stabilizer of $X\setminus U$ has closure with nonempty interior.
+
+\begin{rubin}[{\cite[Theorem 2]{Rubin}}]
+Let $X$ and $Y$ be locally compact Hausdorff spaces without isolated points, and let $G\le\operatorname{Homeo}(X)$ and $H\le\operatorname{Homeo}(Y)$ act locally densely. Every abstract group isomorphism $\varphi:G\to H$ has the form $\varphi(g)=FgF^{-1}$ for a unique homeomorphism $F:X\to Y$.
+\end{rubin}
+
+Let $(X,\sigma_X)$ be a nontrivial two-sided mixing shift of finite type (SFT). Write $A_X=\Aut(X,\sigma_X)$ and $C_X=\langle\sigma_X\rangle$. The action of $A_X$ has no local movement. Any automorphism fixing a nonempty open set pointwise fixes a point with dense shift orbit and hence fixes all of $X$. Brix and Bruce use periodic orbits and the lattice of invariant subsystems to answer Boyle, Lind, and Rudolph's Question 4.1 in the mixing case \cite[Question 4.1]{BLR}\cite[Theorem A]{BB}. For two such shifts, each isomorphism $\Phi:H_X\to H_Y$ of finite-index subgroups satisfies the following identities for a homeomorphism $F:X\to Y$ and a character $\chi:H_X\to\Z$ \cite[Theorem 7.11]{BB}.
+\[
+F\sigma_XF^{-1}=\sigma_Y^\varepsilon,\qquad
+\Phi(g)=\sigma_Y^{\chi(g)}FgF^{-1},\qquad \varepsilon\in\{1,-1\}.
+\]
+We call such an $F$ a \emph{flip conjugacy}. The central quotient absorbs the shift-valued character and gives a spatial formula of Rubin's form. For quotient maps induced by $\Phi$ this follows directly from the displayed identity. Here the isomorphism is given on the quotient itself.
+
+For $G\le A_X$, put $J_X=GC_X$, $\overline G=J_X/C_X\cong G/(G\cap C_X)$, and write $q_X:J_X\to\overline G$ for the quotient. Let $P_{\le T}(X)$ be the set of points of least period at most $T$.
+
+Boyle, Lind, and Rudolph describe two finite actions in \cite[Section 7]{BLR}. Let $K_N^X$ and $L_N^X$ be the kernels on $J_X$ of the actions on the points and on the individual shift orbits in $P_{\le N}(X)$, respectively. The periodic-point topology on $J_X$, also called the properiodic topology \cite[Section 6.1]{Salo}, has identity basis $K_N^X$. The two actions give the quotient its natural topologies, with identity bases
+\begin{align*}
+  \tau_{\mathrm{qper}} &\colon q_X(K_N^X)=K_N^X C_X/C_X
+       &&\text{(quotient periodic-point topology)},\\
+  \tau_{\mathrm{orb}} &\colon q_X(L_N^X)=L_N^X/C_X
+       &&\text{(periodic-orbit topology)}.
+\end{align*}
+Both are Hausdorff by the long-orbit criterion \cite[Theorem 2.7]{BB}. Agreement in the first topology allows a common shift at each finite stage. The second records the permutations of the orbits.
+
+The shift analogue uses the following conditions on $G\le A_X$. An embedding between subshifts means a continuous injective map commuting with the shift.
+\begin{itemize}
+\item[(A)] There is $m_0$ such that every ambient subgroup isomorphic to $\Alt(m)$, for $m\ge m_0$, is contained in $G$.
+\item[(E)] For every finite-index subgroup $L\le G$ and every proper subshift $W\subsetneq X$, there is $T=T(W,L)$ with the following property. For every subshift $V\subseteq W$, each embedding $f:V\to X$ that fixes $V\cap P_{\le T}(X)$ pointwise extends to an element of $L$.
+\end{itemize}
+Write \textup{(E$_0$)} for the case $L=G$ of \textup{(E)}.
+
+\begin{theorem}[Topological reconstruction]\label{thm:topological}
+Let $(X,\sigma_X)$ and $(Y,\sigma_Y)$ be nontrivial two-sided mixing SFTs. Suppose $G_X\le A_X$ and $G_Y\le A_Y$ satisfy \textup{(A)} and \textup{(E$_0$)}. Equip both $\overline G_X$ and $\overline G_Y$ with their quotient periodic-point topologies, or both with their periodic-orbit topologies. Every topological group isomorphism $\varphi:\overline G_X\to\overline G_Y$ is induced by a flip conjugacy $F:X\to Y$ in the sense that
+\[
+FJ_XF^{-1}=J_Y,\qquad \varphi(gC_X)=(FgF^{-1})C_Y \quad (g\in J_X).
+\]
+Any two implementing flip conjugacies differ by postcomposition by a shift power. Conversely, each flip conjugacy conjugating $J_X$ to $J_Y$ induces a topological group isomorphism for both topologies.
+\end{theorem}
+
+The hypotheses include the full automorphism groups and their finite-index subgroups by Proposition~\ref{prop:class}. The continuity hypothesis supplies the finite periodic-orbit data used to start the reconstruction. Theorem~\ref{thm:main} obtains those data from the abstract group under the stronger extension hypothesis \textup{(E)}.
+
+\begin{theorem}\label{thm:main}
+Let $(X,\sigma_X)$ and $(Y,\sigma_Y)$ be nontrivial two-sided mixing SFTs. Suppose $G_X\le A_X$ and $G_Y\le A_Y$ satisfy \textup{(A)} and \textup{(E)} in their respective systems. Every abstract isomorphism $\varphi:\overline G_X\to\overline G_Y$ is induced by a flip conjugacy $F:X\to Y$. Thus $F(G_XC_X)F^{-1}=G_YC_Y$ and
+\[
+\varphi(gC_X)=(FgF^{-1})C_Y \qquad(g\in G_XC_X).
+\]
+The sign of the flip conjugacy is unique, and any two implementing flip conjugacies differ by postcomposition with an element of $C_Y$.
+\end{theorem}
+
+For a group $H$, set $H^{(0)}=H$ and $H^{(r+1)}=[H^{(r)},H^{(r)}]$.
+
+\begin{samepage}
+\begin{corollary}\label{cor:main}
+Under the dynamical hypotheses of Theorem~\ref{thm:main}, the following hold.
+\begin{enumerate}
+\item Every abstract isomorphism between finite-index subgroups of $A_X/C_X$ and $A_Y/C_Y$ is induced by a flip conjugacy, unique up to a power of the target shift.
+\item Let $H_X\le A_X$ and $H_Y\le A_Y$ have finite index, let $r,s\ge1$ be finite, and let $K_X\le H_X^{(r)}$ and $K_Y\le H_Y^{(s)}$ have finite index. Every abstract isomorphism $\Phi:K_X\to K_Y$ has the form $\Phi(g)=FgF^{-1}$ for a flip conjugacy $F:X\to Y$, unique among flip conjugacies up to a power of the target shift.
+\end{enumerate}
+\end{corollary}
+\end{samepage}
+
+Sections 2--5 give the changes needed to carry out Brix and Bruce's reconstruction on the abstract quotients and on the derived subgroups in Corollary~\ref{cor:main}. Section~\ref{sec:topologies} proves the topological formulation and records what the finite actions already give about the completions.
+
+\section{Relative extension in finite derived terms}
+
+Let $p_n(X)$ count the points of least period $n$ and let $\Orb_n(X)$ be the set of their orbits. Thus $|\Orb_n(X)|=p_n(X)/n$ and $|\Fix(\sigma_X^n)|=\sum_{d\mid n}p_d(X)$.
+
+We use two elementary index facts. The image of a subgroup of index at most $k$ under a surjection has index at most $k$. Also, if $B$ has index at most $k$ in $A$ and $P\le A$ is isomorphic to $\Alt(t)$ with $t\ge5$ and $t>k$, then $P\le B$. Indeed the coset action restricts to a homomorphism from the simple group $P$ to $\Sym(k)$, which is trivial by the order bound. The same argument applies to a subgroup of $\Sym(t)$ of index less than $t$.
+
+\begin{lemma}[Relative extension]\label{lem:extension}
+Let $H\le A_X$ have finite index, let $r\ge0$ be finite, and let $L\le H^{(r)}$ have finite index. For each proper subshift $W\subsetneq X$ there is a cutoff $T$ such that every embedding $f:V\to X$, where $V\subseteq W$ is a subshift and $f$ fixes $V\cap P_{\le T}(X)$ pointwise, extends to an element of $L$.
+\end{lemma}
+
+\begin{proof}
+Choose $t\ge5$ greater than $[A_X:H]$ and $[H^{(r)}:L]$. The entropy gap for proper subshifts of a mixing SFT and the periodic growth estimate in \cite[(2.1)]{BB} give $T\ge1$ such that
+\begin{equation}\label{eq:margin}
+(t+1)p_n(W)+2n\le p_n(X)\qquad(n>T).
+\end{equation}
+Let $S=V\cap P_{\le T}(X)$. If $V=S$, use the identity. Otherwise, we construct $t-1$ auxiliary embeddings $e_i:V\to X$ that are the identity on $S$, whose images meet one another, $V$ and $f(V)$ exactly in $S$.
+
+For the construction, let $q=\operatorname{lcm}(1,\ldots,T)$ and let $\mathcal B$ consist of the words of length $q+1$ in $S$. A point of $V$ belongs to $S$ precisely when all its length-$q+1$ words lie in $\mathcal B$. In fact those words have equal first and last symbols, which enforces $q$-periodicity, and any one of the words then identifies the point with a translate of a point of $S$. If $S$ is empty the test is never satisfied. Embed $V\cup f(V)$ over the product alphabet with second coordinate always zero. For each $1\le i<t$, make another copy of $V$ with second coordinate $0$ at $j$ when $x_{[j,j+q]}\in\mathcal B$ and $i$ otherwise. These copies meet only as specified. Their union with the copy of $V\cup f(V)$ has the entropy of $V$. Below or at period $T$, its only periodic points are the single copy of $S$, since $f$ fixes $S$ and preserves least periods. For $n>T$ the number of points of least period $n$ in the union is at most $(t+1)p_n(W)$. The relative embedding theorem \cite[Theorem 2.4]{BB}, with the prescribed embedding on the zero-coordinate copy of $V\cup f(V)$, places this union in $X$. Let $e_i$ be the resulting auxiliary embeddings.
+
+For either $U=V\cup\bigcup_i e_i(V)$ or $U=f(V)\cup\bigcup_i e_i(V)$, identify its $t$ labeled copies with $V$ via the given embeddings. Every permutation of the copies defines an automorphism of $U$ fixing $S$. It is continuous because the copies are closed and the definitions agree on their intersections. The permutation action is faithful because $V\setminus S$ is nonempty. The subsystem $U$ is proper by its entropy, and \eqref{eq:margin} gives the spare orbits required by the ambient extension theorem \cite[Theorem 2.6]{BB}. Since $S$ is the entire set of short points of $U$, that theorem extends each permutation separately to $A_X$.
+
+Let $R\le A_X$ be the inverse image of this copy-permutation group under restriction from the setwise stabilizer of $U$. Restriction gives a surjection $R\to\Sym(t)$. The image of $R\cap H$ contains $\Alt(t)$ by the index bound. Its $r$-th derived subgroup $B=(R\cap H)^{(r)}$ still has image containing $\Alt(t)$, by perfectness, and $B\le H^{(r)}$. Since $[B:B\cap L]\le [H^{(r)}:L]<t$, the image of $B\cap L$ still contains $\Alt(t)$. Apply this on the first union to find $u\in L$ taking $x\in V$ to $e_1(x)$, and on the second to find $v\in L$ taking $f(x)$ to $e_1(x)$. Such copy moves are even permutations, for example suitable $3$-cycles. Then $v^{-1}u$ extends $f$.
+\end{proof}
+
+\begin{proposition}\label{prop:class}
+Suppose $G\le A_X$ contains a finite-index subgroup $M$ of $H^{(r)}$ for some finite-index $H\le A_X$ and some finite $r\ge0$. Then $G$ satisfies \textup{(A)} and \textup{(E)}. Moreover, for any $G$ satisfying \textup{(A)} and \textup{(E)}, so does $GC_X$.
+\end{proposition}
+
+\begin{proof}
+Large alternating subgroups lie in $H$ by the index bound, in $H^{(r)}$ by perfectness, and in $M$ by the index bound there. If $L\le G$ has finite index, then $L\cap M$ has finite index in $H^{(r)}$. Apply Lemma~\ref{lem:extension} to $L\cap M$ for the cutoff. Finally, if $L$ has finite index in $GC_X$, apply (E) for $G$ to $L\cap G$, which has finite index in $G$. Condition (A) is inherited by overgroups.
+\end{proof}
+
+\section{Recognition of the periodic-orbit actions}
+
+Write $\pi_n^X$ for the action of $A_X$ on $\Orb_n(X)$. For a subshift $W\subseteq X$, write $G_{(W)}$ for its pointwise stabilizer in $G$.
+
+\begin{proposition}\label{prop:recognition}
+Let $G\le A_X$ satisfy \textup{(A)} and \textup{(E)}. For all sufficiently large integers $m$, a factorization
+\begin{equation}\label{eq:factorization}
+\Alt(m)\xrightarrow{s}G\xrightarrow{\rho}\Sym(m),\qquad \rho s=\mathrm{incl},
+\end{equation}
+exists if and only if $m=p_d(X)/d$ for some $d$. Such $d$ is unique, and in every factorization $\rho$ is equivalent to $\pi_d^X|_G$ as a permutation representation.
+\end{proposition}
+
+\begin{proof}
+We adapt \cite[Theorem 3.1]{BB}. For large $d$, Lemma 3.4 of that paper gives an ambient section of $\pi_d^X$ on the full symmetric group. Its alternating subgroup lies in $G$ by (A). Thus the indicated degrees occur. The counts satisfy $p_n(X)\sim\lambda_X^n$ with $\lambda_X>1$, and the orbit counts $p_n(X)/n$ are eventually strictly increasing \cite[(2.1)]{BB}. We take $m$ large enough that $p_d(X)/d\ge m$ implies $d$ is in the range of these conclusions, and take $m>6$.
+
+First suppose some proper subshift $W$ has $\rho(G_{(W)})\not\supseteq\Alt(m)$. Let $L=\ker\rho$ and apply (E) to $W,L$. If $g$ fixes $P_{\le T}(X)$ pointwise then $g|_W$ extends to $u\in L$. Therefore $\rho(g)=\rho(u^{-1}g)\in\rho(G_{(W)})$. The image of $G_{(P_{\le T}(X))}$ is normal in $\rho(G)$. Every nontrivial normal subgroup of a group between $\Alt(m)$ and $\Sym(m)$ contains $\Alt(m)$, so this image is trivial.
+
+Let $K_j=\ker(\pi_j^X|_G)$ and $K=\bigcap_{1\le j\le T}K_j$. The group $K/G_{(P_{\le T}(X))}$ is abelian, since it embeds into the product of the cyclic rotation groups of the short orbits. Hence $\rho(K)$ is abelian. If every $\rho(K_j)$ contained $\Alt(m)$, then $\rho(K)$ would also contain it. Indeed commutators of normal subgroups lie in their intersection, and the alternating group is perfect. Thus some $\rho(K_d)$ is trivial, and $\rho$ factors through $\pi_d^X|_G$. The order bound gives $p_d(X)/d\ge m$. The image of $\pi_d^X|_G$ contains $\Alt(\Orb_d(X))$ by the orbit section. Since the remaining quotient has order at most two, the induced map to $\rho(G)$ sends $\Alt(\Orb_d(X))$ onto $\Alt(m)$ and is injective on it by simplicity. Therefore $p_d(X)/d=m$. An automorphism of $\Alt(m)$ for $m>6$ is realized by relabeling the $m$ points. After this relabeling, the induced map is also the identity on the rest of $\pi_d^X(G)$, since the centralizer of $\Alt(m)$ in $\Sym(m)$ is trivial. This proves the desired factorization in this case.
+
+It remains to exclude the case
+\begin{equation}\label{eq:survival}
+\rho(G_{(W)})\supseteq\Alt(m)\qquad\text{for every proper subshift }W\subsetneq X.
+\end{equation}
+Choose an odd prime $p$ at least the threshold in (A), sufficiently large for the fixed-point and adjacency-matrix estimates in the proof of \cite[Theorem 3.1]{BB}, and take $m\ge p$. In detail, one can take $p>|\Fix(\sigma_X^j)|$ for some $j$ with nonempty fixed set and $p-1>\deg D_X$, where $D_X$ is the reciprocal zeta polynomial. Let $g=s(c)$ for a $p$-cycle $c$. The recoding and the path-count argument of that proof give the hypotheses on $g$ in \cite[Lemma 3.8]{BB}. These are ambient dynamical arguments and use no index condition on $G$.
+
+Here are the changes to \cite[Lemmas 3.6--3.8]{BB} under \eqref{eq:survival}. The argument of Lemma 3.6 is a commutation argument with $G_{(W)}$ and applies to maps already known to be in $G$. In Lemma 3.7 the $p$ fillings of a single cycle can be permuted arbitrarily in the specified slots, since changing their indices preserves the slot positions and all the conditions selecting them. The $p$-cycle, including a cycle conditioned on a word in the unchanged coordinates, lies in the image of $\Alt(p)$ of these fillings. The larger alternating actions on tuples of slots also lie in $G$. Here an ambient homomorphic image of a large alternating group is either trivial or an ambient copy, so (A) applies in either case. This replaces the use of ambient index in the filling argument.
+
+In Lemma 3.8, construct the truncation $a_R$ first as an ambient automorphism. The construction establishes $a_R^p=1$ and $ga_R=a_Rg$ in $A_X$. The correction $v=ga_R^{-1}$ fixes the endpoints of the marked intervals and permutes their permitted fillings. It has order dividing $p$, so it is a product of the $p$-cycle maps just considered over the finitely many types and filling cycles. Consequently $v\in G$ and $a_R=v^{-1}g\in G$. Lemma 3.6 now applies to $a_R$ for large $R$, and the adapted Lemma 3.7 applies to $v$. Both images under $\rho$ are trivial, contrary to $\rho(g)=c$. This rules out \eqref{eq:survival} and completes the proof.
+\end{proof}
+
+\begin{lemma}[Lifting finite perfect subgroups]\label{lem:lift}
+Let $E\to Q$ be surjective with central kernel generated by an element $z$ of infinite order. Each finite perfect subgroup of $Q$ has a unique subgroup of $E$ projecting isomorphically onto it.
+\end{lemma}
+
+\begin{proof}
+Replace $E$ by the preimage of the finite perfect subgroup and denote that subgroup by $P$. Write $\pi:E\to P$ for the quotient map. For representatives $t_b$ of $b\in P$, define $n_b(e)\in\Z$ by $et_b=t_{\pi(e)b}z^{n_b(e)}$. Since $z$ is central, summing the composition rule for $n_b$ shows that $a(e)=|P|^{-1}\sum_{b\in P}n_b(e)$ is a homomorphism and $a(z)=1$. Its reduction modulo $\Z$ factors through $P$ and is trivial by perfectness. Hence $a$ takes integer values and $\ker a$ maps isomorphically onto $P$. Any two lifts differ by a homomorphism $P\to\Z$, which is trivial.
+\end{proof}
+
+We may replace $G$ by $GC_X$ by Proposition~\ref{prop:class}. Every $\pi_d^X$ factors through this central quotient. Conversely, any split alternating section in the quotient lifts by Lemma~\ref{lem:lift}. An alternating section in $GC_X$ descends as well, since its intersection with $C_X$ is trivial. Thus Proposition~\ref{prop:recognition} describes the large split permutation actions directly in $\overline G$.
+
+In particular an isomorphism $\varphi:\overline G_X\to\overline G_Y$ gives unique equivariant bijections $\theta_d:\Orb_d(X)\to\Orb_d(Y)$ for all sufficiently large $d$. To see why the labels $d$ agree, the two eventually increasing lists of orbit counts have the same tail as sets, so their indices differ by a fixed integer on that tail. Comparing their exponential growth rates first gives $\lambda_X=\lambda_Y$. Comparing the asymptotic leading terms then shows the index difference is zero. Equivariance determines the bijections uniquely, since the target image contains the natural alternating group, whose centralizer on the orbit set is trivial. This is the period identification in \cite[Corollary 3.9]{BB}.
+
+\section{The subsystem lattice and its marked conjugacies}
+
+In this section put $J_X=G_XC_X$ and $J_Y=G_YC_Y$. Write $Z\mapsto Z'$ for the correspondence between subshifts as it is constructed. Equivariance means equivariance for $\varphi$ on the quotient actions. These actions are well defined because a shift power preserves each subshift and each individual orbit setwise.
+
+\subsection{Mixing subsystems and short orbits}
+
+The fixed-set arguments of \cite[Section 4]{BB} take place in the central quotient by Lemma~\ref{lem:lift}. More explicitly, take finite lists of sufficiently large alternating subgroups in $\overline G_X$ and form the common fixed sets of their lifts to $J_X$. Use the corresponding lifts in $J_Y$. A finite perfect group preserving a periodic orbit acts trivially on it because its action restricts to the cyclic group of rotations. Thus the long-orbit bijections carry the long-orbit incidences of the common fixed sets to one another. The same incidence statement holds for their positive-entropy irreducible components, since their other periodic orbits are in finitely many zero-entropy components. Those long orbits are dense in the union of the positive-entropy irreducible components, so inclusion of the unions is also determined by the incidences.
+
+The common fixed sets are sub-SFTs, and \cite[Lemma 4.3]{BB} realizes each proper sub-SFT as such a fixed set up to finitely many short periodic orbits. The degree can be fixed above the thresholds in (A) for the two groups before choosing the cutoff in that lemma. In the resulting ordered family of unions of positive-entropy irreducible components, the irreducible members are recognized by finite unions and the mixing ones by the eventual presence of periodic orbits of every period. This gives the order isomorphism on nontrivial mixing sub-SFTs of \cite[Proposition 4.5]{BB}.
+
+To recover the short-period counts of a matched pair $W,W'$, use \cite[Lemma 4.4 and Proposition 4.6]{BB}. Agreement of the long-period counts puts all zeros and poles of $D_{W'}/D_W$ on the unit circle. A proper sub-SFT of $W$ provided by Lemma 4.4 contains the short orbits and has reciprocal zeta polynomial without zeros on that circle. The alternating fixed-set construction in Lemma 4.3 transports the orbit counts outside that sub-SFT to $W'$. Its degree can again be chosen above the thresholds in (A), and large enough that each testing subgroup fixes the short orbits already matched by the initial cutoff. This gives the pole exclusion in Proposition 4.6, and the reverse construction excludes zeros. Thus $D_W=D_{W'}$. Finally \cite[Theorem 4.1]{BB} isolates each period-$n$ orbit in a nontrivial mixing sub-SFT having exactly one such orbit. Two isolating subsystems specify the same orbit exactly when they have a common upper bound among the isolating subsystems, by \cite[Lemma 2.13]{BB}. This extends $\theta_n$ to every $n$ and preserves its incidence with each mixing sub-SFT. The constructions use the alternating subgroups and the equivariant orbit actions. All comparisons of fixed sets through $\varphi$ use the unique perfect lifts.
+
+\subsection{Intersections and arbitrary subshifts}
+
+For a nontrivial mixing sub-SFT $U\subseteq X$, let $N_X(U)$ be the setwise stabilizer in $J_X$ and let $C_X(U)$ be the subgroup of $N_X(U)$ acting on $U$ by a power of $\sigma_X|_U$. The long-orbit criterion \cite[Theorem 2.7]{BB}, applied on $U$, describes $C_X(U)$ by its action on the long orbits of $U$. Both groups contain $C_X$, and their images in $\overline G_X$ are carried to the corresponding images for $U'$ by $\varphi$. In particular the restriction quotient $N_X(U)/C_X(U)$ is identified with its counterpart for $U'$. This is the stabilizer comparison of \cite[Lemma 5.5]{BB}.
+
+Let $A,B,D$ be proper nontrivial mixing sub-SFTs of $X$, write $E=A\cap B$, and let $\Gamma_A(B)$ be the image of $N_X(A)\cap C_X(B)$ in $N_X(A)/C_X(A)$. The test in \cite[Lemma 5.6]{BB} is
+\begin{equation}\label{eq:index}
+\big[\Gamma_A(D):\Gamma_A(D)\cap\Gamma_A(B)\big]<\infty
+\quad\Longleftrightarrow\quad E\setminus D\text{ is finite}.
+\end{equation}
+We verify its extension inputs for $J_X$. If $E\setminus D$ is finite, choose a cutoff from (E) for $A\cup B$ and increase it to include $E\setminus D$. For $g\in N_X(A)\cap C_X(D)$, write its restriction to $D$ as $\sigma_X^{j(g)}|_D$. The normalized map $g\mapsto\sigma_X^{-j(g)}g$ is a homomorphism. Restrict to the finite-index subgroup on which it fixes $P_{\le T}(X)$ pointwise. On this subgroup the normalized map agrees with the identity on $E$. Prescribe it on $A$ and the identity on $B$. This gives an embedding of $A\cup B$ that fixes the short points, so (E) extends it to $J_X$. The resulting classes in $N_X(A)/C_X(A)$ belong to $\Gamma_A(B)$ and give the finite-index inclusion in \eqref{eq:index}.
+
+If $E\setminus D$ is infinite, choose a cutoff from (E) for $A\cup D$. Inside $A$, apply \cite[Lemma 4.3]{BB} to $A\cap D$ and arbitrarily large degrees $t$. The supplied groups fix $A\cap D$ pointwise, and at least one of them moves a point $x\in E\setminus D$, since their common fixed set away from $A\cap D$ is finite. Taking $t$ larger than the short orbit counts of $A$ ensures that these groups also fix the short points of $A$. Their individual elements extend, by (E), from their prescribed actions on $A$ and the identity on $D$. Their restrictions modulo the shift therefore occur in $\Gamma_A(D)$. The chosen alternating group moves the orbit of $x$ by perfectness and has an orbit of size at least $t$ there. The subgroup $\Gamma_A(D)\cap\Gamma_A(B)$ fixes that orbit of $x$ as an element of the orbit set. This forces the index in \eqref{eq:index} to be infinite.
+
+Every finite invariant set consists of periodic points, so \eqref{eq:index} together with periodic incidence detects $A\cap B\subseteq D$. Each proper sub-SFT is an intersection of two proper nontrivial mixing sub-SFTs \cite[Lemma 5.1]{BB}. The test determines inclusion of these intersections by their mixing upper bounds. Every subshift is an intersection of its finite-type upper bounds, so the extension to all subshifts is unique. This is the completion in \cite[Theorem 5.7]{BB}. In particular, the resulting lattice isomorphism preserves finite type, the marked periodic orbits and the quotient group actions.
+
+\subsection{The points with nondense orbit}
+
+For a proper nontrivial mixing sub-SFT $W$, the exit construction of \cite[Lemma 6.4]{BB} enlarges $W$ to a sub-SFT $E$ with a one-way exit from $W$ to a disjoint subdivided copy $U$. The extension hypothesis used in that construction follows from (E). Choose the larger proper mixing sub-SFT containing $W$, take its cutoff, and then choose the subdivision length greater than the cutoff. Every short periodic point of the embedded exit system lies in $W$. The prescribed exit map fixes $W$ pointwise and thus extends to some $g\in J_X$.
+
+Fixing the exit position identifies the compact section of exit paths with $W$. The interval $[W\cup U,E]$ in the subsystem lattice identifies with the lattice of closed subsets of this section, and the action of $g$ there induces $\sigma_X|_W$. On the target side, the lattice correspondence and the period data give the corresponding exit section as in \cite[Lemma 6.6]{BB}. Use any representative $k\in J_Y$ of $\varphi(gC_X)$. The equivariance of the lattice provides the requisite action on the interval, and the stabilizer comparison gives $k|_{W'}=\sigma_Y^a|_{W'}$ for some integer $a$. The proof of \cite[Theorem 6.2]{BB} explicitly allows this shift power. On the target section, the left tail under the induced return to the section changes by the sum of this constant translation and the change in exit position. The return map and periodic marking therefore have the hypotheses of \cite[Lemma 6.3]{BB}, which gives a marked flip conjugacy on $W$. Its sign is unique and the map is unique up to a shift by \cite[Lemma 5.2]{BB} on $W'$.
+
+The gluing argument of \cite[Theorem 6.8]{BB} now gives a bijection $h:X_{\mathrm{nd}}\to Y_{\mathrm{nd}}$ with $h\sigma_X=\sigma_Y^\varepsilon h$, where $X_{\mathrm{nd}}$ denotes the set of points having nondense two-sided shift orbit. Indeed any finite collection of proper subshifts is contained in a common proper nontrivial mixing sub-SFT by \cite[Lemma 2.13]{BB}. Fix one such mixing sub-SFT and normalize the marked maps on all larger ones to agree on it. This fixes their shifts uniquely and makes the maps compatible on overlaps. The signs agree on the common upper bounds. The resulting $h$ and its inverse are continuous on each proper subshift and realize the markings $\theta_n$. Moreover, any other such marked bijection differs by a single shift power.
+
+\section{Exact intertwining and global extension}
+
+For $g\in J_X$, choose any $k\in J_Y$ representing $\varphi(gC_X)$. The bijection $khg^{-1}$ satisfies the same markings as $h$ by equivariance. It also intertwines the shifts with the same sign and is continuous, in both directions, on each proper subshift. Uniqueness of the marked map therefore gives a unique integer $j$ with $khg^{-1}=\sigma_Y^j h$. Define $\Psi(g)=\sigma_Y^{-j}k$. This is independent of the representative and satisfies
+\begin{equation}\label{eq:exact}
+\Psi(g)h=hg\qquad\text{on }X_{\mathrm{nd}}.
+\end{equation}
+Restricted actions on the nondense-orbit sets are faithful because the periodic points are dense. Hence $\Psi$ is a homomorphism. It is injective because $\varphi$ is injective and $\Psi(\sigma_X)=\sigma_Y^\varepsilon$. It is surjective because it induces $\varphi$ and its image contains $C_Y$.
+
+We apply the proof of \cite[Theorem 7.1]{BB} to \eqref{eq:exact}. Its group-membership uses in Sections 7.1--7.4 are as follows.
+\begin{itemize}
+\item In Definition 7.2 and Lemma 7.3, choose the even label parameter $t$ above the thresholds in (A). The label permutations used are even on the full label set. The block swap $S$ of Lemma 7.3 is even in the action on $2t$ patterns, and the accompanying swap $Q$ is even on the labels. The cut-change maps in Lemma 7.10 are $3$-cycles inside the action on $t$ eligible words. The writers in Section 7.4 are products of the same transports from Lemma 7.3. Condition (A) thus supplies every alternating action used in these constructions.
+\item The phase-preserving interpolation of Lemma 7.6 follows from (E) with $L=J_X$ or $J_Y$. Its prescribed map is defined on the union of the orbit closures of finitely many aperiodic points following the same periodic orbit at both ends. These points may follow different phases on the two tails, but each prescribed image agrees with its source off a finite interval. The only periodic points of the union belong to the background orbit, which the prescription fixes. Thus (E) applies and supplies the normalization and the finite perturbation moves used in Section 7.2.
+\end{itemize}
+
+The remaining estimates in the proof depend on shift geometry and the exact intertwining. For a fixed finite symmetric set $S\subseteq J_X$, a word $g$ of length $\ell$ satisfies $\rad(\Psi(g))\le\ell\max_{s\in S}\rad(\Psi(s))$ by subadditivity of coding radius. The controlled run permutations and the separated-perturbation estimates in \cite[Lemmas 7.3 and 7.8--7.10]{BB} give radius $O(m^8)$ for $h$ on $Z_X(m)$, the subshift excluding three selected labels when flanked by sufficiently long background runs. The writers in \cite[Section 7.4]{BB} move any two points of period at most $n$ into a common $Z_X(m)$ with $m=O(\log n)$ by one element of word length $O(\log n)$ in a fixed finite set. Indeed the writers realize exponentially many distinct candidate words in their length, while the two periodic points together contain at most $2n$ words of any fixed size. If the word for a writer is missing in both points, its inverse moves both into the required subshift. Equation \eqref{eq:exact} transports the radius estimate back to the original pair, giving radius $r_n=O((\log n)^8)$ on $P_{\le n}(X)$.
+
+For completeness, the final stabilization uses only bounded closing paths in a graph for $X$. Let $c$ bound the shortest directed path lengths between its vertices. Any central word of length $2r_{n+1}+1$ in the edge shift occurs in a periodic point of period at most $2r_{n+1}+1+c$, and this is at most $n$ for all large $n$. If two points in $P_{\le n+1}(X)$ agree through radius $r_n$, replace each by a point in $P_{\le n}(X)$ with its radius-$r_{n+1}$ window. The respective image symbols are unchanged by the replacements, and the replacement points agree through radius $r_n$. Hence $r_{n+1}=r_n$ for all large $n$, using the minimal such radii. The same reasoning applies to the inverse. Density of the periodic points gives a flip conjugacy $F:X\to Y$, and it agrees with $h$ on each proper mixing sub-SFT by density of periodic points there and continuity on that sub-SFT. These sub-SFTs cover $X_{\mathrm{nd}}$.
+
+Equation \eqref{eq:exact} now holds globally with $F$ in place of $h$. In particular the conjugation by $F$ induces $\varphi$. If $F_1,F_2$ are any two implementing flip conjugacies, $F_2F_1^{-1}$ centralizes the target action on each long periodic-orbit set, since the action factors through the quotient. The natural alternating actions have trivial centralizer on these sets. Therefore $F_2F_1^{-1}$ preserves each sufficiently long periodic orbit, and is a shift power by \cite[Lemma 5.2]{BB}. This proves Theorem~\ref{thm:main}.
+
+\section{Topological reconstruction and periodic completions}\label{sec:topologies}
+
+\begin{proof}[Proof of Theorem~\ref{thm:topological}]
+In the recognition argument, test only split alternating factorizations whose finite permutation representation $\rho$ is continuous for the topology in use. The actual orbit actions are continuous in both cases. An isomorphism of topological groups transports these continuous tests, and the finite perfect sections lift as in Lemma~\ref{lem:lift}. The pullback of $\rho$ to $J_X$ kills $K_N^X$ for some $N$, since its target is discrete and finite. The proof of Proposition~\ref{prop:recognition} now starts at the common kernel of the first $N$ orbit actions. Modulo $K_N^X$, its elements rotate individual orbits, so its image under $\rho$ is abelian and normal. That image must be trivial. The intersection argument then gives factorization through one orbit action, with the same degree identification and relabeling. Thus continuity replaces both the extension step for $\ker\rho$ and the exclusion of \eqref{eq:survival}.
+
+The subsequent reconstruction uses \textup{(A)} and extensions to the working groups $J_X,J_Y$ themselves. In the lattice argument these are the extensions from $A\cup B$ and $A\cup D$, in the marked-conjugacy argument the extension of the exit map, and in the global extension the interpolation of periodic-tail configurations. They follow from \textup{(E$_0$)}, which passes from $G_X$ to $J_X$ since an extension in $G_X$ is also one in $J_X$. The rest of the proof of Theorem~\ref{thm:main} applies, including uniqueness. Conversely, a flip conjugacy conjugating $J_X$ to $J_Y$ transports both filtrations from Section~1 and hence induces an isomorphism for both topologies.
+\end{proof}
+
+Under the stronger hypotheses of Theorem~\ref{thm:main}, every abstract isomorphism is automatically continuous in both directions for both topologies. In Corollary~\ref{cor:main}(2), conjugation also transports the periodic-point topology of the derived subgroups themselves.
+
+\subsection{Comparison with the full profinite topology}
+
+The periodic-point topology and the finite-index closure of the full group's orbit representation are due to Boyle, Lind, and Rudolph \cite[Section 7 and Theorem 7.6]{BLR}. Their results also give the comparisons below on the central quotient.
+
+The periodic-point and orbit topologies have profinite completions, obtained by taking inverse limits of the corresponding finite images. For example, the completion of $(\overline G_X,\tau_{\mathrm{qper}})$ is $\varprojlim_N J_X/(K_N^XC_X)$. It is the periodic-point completion of $J_X$ modulo the closure of $C_X$. Indeed, the quotient map induces a surjection of compact completions by density, and its kernel consists of the elements agreeing with some shift power at every finite stage. The closure of $C_X$ is a copy of $\widehat{\Z}$, since the least periods that occur are cofinite and the induced kernels on $C_X$ have moduli $\operatorname{lcm}\{n\le N:p_n(X)>0\}$.
+
+The full profinite topology uses \emph{all} finite quotients and is preserved by every abstract group isomorphism. For the full central quotient $Q_X=A_X/C_X$ of any nontrivial mixing SFT, the three topologies are distinct:
+\[
+\tau_{\mathrm{orb}}\ \subsetneq\ \tau_{\mathrm{qper}}\ \subsetneq\ \tau_{\mathrm{pf}}.
+\]
+For the first strict inclusion, fix a sufficiently large $d>2$ with at least two $d$-orbits. Through each finite cutoff $N\ge d$, prescribe the identity on periodic points except for rotations by $+1$ and $-1$ on two $d$-orbits. The orbit permutations have positive sign and the total rotations at every period are zero. The prescription therefore satisfies the compatibility condition of \cite[Theorem 7.9]{BLR}, which realizes it by an automorphism. The resulting quotient classes tend to the identity in the orbit topology, but no class belongs to $q_X(K_d^X)$ because a common shift cannot cancel the two different rotations.
+
+For the second strict inclusion, the independent signs of the long orbit permutations give quotients of $Q_X$ isomorphic to $(\Z/2)^k$ for arbitrarily large $k$ \cite[proof of Theorem 7.8]{BLR}. The maximal elementary abelian $2$-quotient is therefore an infinite-dimensional countable vector space over $\mathbb F_2$. It has uncountably many homomorphisms to $\Z/2$. Only countably many can be continuous for $\tau_{\mathrm{qper}}$, since each continuous one factors through one of its countable sequence of finite stages. The full profinite topology makes all of them continuous. The argument also distinguishes the full profinite and periodic-point topologies on $A_X$ itself. See \cite[Example 7.10]{BLR} for an explicit discontinuous character on a mixing SFT.
+
+The topology-first theorem concerns the dense groups $Q_X$ themselves. The unmarked orbit completion already has many extra automorphisms for the full group. By \cite[Theorem 7.6]{BLR}, its image in $\prod_{n\ge1}\Sym(\Orb_n(X))$ is open and contains the product of the tail factors. Those factors are eventually nontrivial and centerless, so their product yields uncountably many distinct inner automorphisms of the completion. Only countably many can come from flip self-conjugacies, which are given by finite block codes, with a reversal allowed. A completion isomorphism carrying the distinguished dense subgroup onto its counterpart does restrict to a topological group isomorphism to which Theorem~\ref{thm:topological} applies.
+
+Evaluation of $A_X$ on $X$ is not jointly continuous for the properiodic topology. If it were, compactness of $X$ would give an identity neighborhood whose elements fix the symbol at coordinate zero for every point of $X$. Commuting with the shift would make this neighborhood trivial. The properiodic topology is nondiscrete since $A_X$ is infinite and its basic kernels have finite index.
+
+\section{Consequences and the nonmixing obstruction}
+
+To prove Corollary~\ref{cor:main}(1), take the full preimages of the finite-index quotient subgroups and use Proposition~\ref{prop:class}. For the exact conclusion in Corollary~\ref{cor:main}(2), use the positive Perron scalar of the dimension representation $\mu:A_Y\to\mathbb R_{>0}$, for which $\mu(\sigma_Y)=\lambda_Y>1$ \cite[proof of Proposition 4.7]{BC}. This gives $[A_Y,A_Y]\cap C_Y=1$, and similarly on $X$. Hence the proposed isomorphism identifies the images of $K_X,K_Y$ in the central quotients. Proposition~\ref{prop:class} and Theorem~\ref{thm:main} give $F$. Since $F$ conjugates $A_X$ onto $A_Y$, for $g\in K_X$ both $\Phi(g)$ and $FgF^{-1}$ lie in $[A_Y,A_Y]$. They agree modulo $C_Y$, so they agree as automorphisms.
+
+For any $G$ satisfying (A), its center is $G\cap C_X$. A central element must centralize the natural alternating action on each sufficiently large orbit set and hence preserve each sufficiently long periodic orbit setwise. Apply \cite[Theorem 2.7]{BB}. Thus an isomorphism $\Phi:G_X\to G_Y$ in Theorem~\ref{thm:main} induces an isomorphism of the intrinsic center quotients, and the theorem gives
+\[
+\Phi(g)=\sigma_Y^{\chi(g)}FgF^{-1}\qquad(g\in G_X)
+\]
+with a homomorphism $\chi:G_X\to\Z$. It vanishes on $[G_X,G_X]$. In general the correction is necessary. For example, the automorphism of the binary full-shift automorphism group that inverts the direct shift factor and fixes its complementary subgroup is nonspatial \cite[Propositions 4.7--4.8]{BC}. The formula is in $A_Y$, since $F$ can conjugate the saturated subgroups without conjugating the given subgroups onto each other.
+
+The irreducible nonmixing towers of \cite[Proposition 8.1]{BB} give a direct failure of (E) without mixing. In a height-$d$ tower over the binary full shift, with $d>1$, all ambient automorphisms rotate the cyclic levels by a common residue modulo $d$. Fix as $W$ the tower over the golden-mean subshift. For any proposed cutoff choose distinct periodic orbits in $W$ longer than the cutoff. The embedding that is the identity on the first orbit and the tower shift on the second satisfies the short-point condition. No ambient automorphism can extend it because the two orbits require different level rotations. In addition, for the index-$d$ level-preserving subgroup, the subshift lattice and the finite orbit actions agree with those of the base, after regrading base period $n$ as tower period $dn$. The point counts satisfy $p_{dn}(X_d)=d\,p_n(\Sigma_2)$. On the level-preserving subgroup the pointwise stabilizer of tower points of least period at most $N$ corresponds to the pointwise stabilizer of base points of least period at most $\lfloor N/d\rfloor$. Thus the ungraded periodic-point topology on these groups also agrees with that of the base.
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+K.~A. Brix and C.~Bruce.
+\newblock Automorphism groups of mixing shifts of finite type.
+\newblock \texttt{arXiv:2611.30772v1}, 2026.
+
+\bibitem{BC}
+M.~Boyle and S.~Chuysurichay.
+\newblock The mapping class group of a shift of finite type.
+\newblock \emph{Journal of Modern Dynamics}, 13:115--145, 2018.
+\newblock \texttt{arXiv:1704.03916v2}.
+
+\bibitem{BLR}
+M.~Boyle, D.~Lind, and D.~Rudolph.
+\newblock The automorphism group of a shift of finite type.
+\newblock \emph{Transactions of the American Mathematical Society}, 306(1):71--114, 1988.
+
+\bibitem{Rubin}
+M.~Rubin.
+\newblock On the reconstruction of topological spaces from their groups of homeomorphisms.
+\newblock \emph{Transactions of the American Mathematical Society}, 312(2):487--538, 1989.
+
+\bibitem{Salo}
+V.~Salo.
+\newblock Universal groups of cellular automata.
+\newblock \texttt{arXiv:1808.08697v1}, 2018.
+\end{thebibliography}
+
+\end{document}
