@@ -49,10 +49,10 @@ variable (E q : ℕ)
 /-- A word is a term in the pure group language; no laws are assumed in the syntax. -/
 abbrev Word := Tm (Fin q)
 
-/-- The alleged bad-system variables: `v,r,t`, conjugating elements for the
+/-- The alleged bad-system variables: `v,a,r,t`, conjugating elements for the
 single and double R-tests, and arguments of each of the E word factors. -/
 abbrev CertIndex := Fin (Fintype.card F + 1) × (Fin 2 ⊕ (Fin 2 × A))
-abbrev BadVar := (Fin (Fintype.card F + 1) × Fin 3) ⊕
+abbrev BadVar := (Fin (Fintype.card F + 1) × Fin 4) ⊕
   (Fin (Fintype.card F + 1) × Fin 2 × A) ⊕ (CertIndex F A × Fin E × Fin q)
 
 variable {F A E q}
@@ -75,7 +75,7 @@ noncomputable def badFormula (w : Word q) (c : F) : Fm (F ⊕ BadVar F A E q) :=
   classical
   let x : F → Tm (F ⊕ BadVar F A E q) := fun g => Term.var (.inl g)
   let y : BadVar F A E q → Tm (F ⊕ BadVar F A E q) := fun v => Term.var (.inr v)
-  let v : Fin (Fintype.card F + 1) → Fin 3 → Tm (F ⊕ BadVar F A E q) :=
+  let v : Fin (Fintype.card F + 1) → Fin 4 → Tm (F ⊕ BadVar F A E q) :=
     fun i j => y (.inl (i, j))
   let h : Fin (Fintype.card F + 1) → Fin 2 → A → Tm (F ⊕ BadVar F A E q) :=
     fun i j a => y (.inr (.inl (i, j, a)))
@@ -91,13 +91,13 @@ noncomputable def badFormula (w : Word q) (c : F) : Fm (F ⊕ BadVar F A E q) :=
     (Formula.iInf fun i : Fin (Fintype.card F + 1) =>
       (mulT (v i 0) (v i 1)).equal (x c) ⊓
       (Formula.iInf fun j : Fin 2 =>
-        (mulT (v i 0) (invT (v i (if j = 0 then 1 else 2)))).equal
+        (mulT (v i 0) (invT (v i (if j = 0 then 2 else 3)))).equal
           (prod (i, .inl j))) ⊓
       (Formula.iInf fun a : A =>
         (mulT (x a.1) (invT (h i 1 a))).equal (prod (i, .inr (1, a)))) ⊓
       (Formula.iInf fun a : A =>
-        (commT (mulT (mulT (mulT (invT (h i 1 a)) (v i 1)) (h i 1 a))
-          (invT (v i 1))) (v i 2)).equal oneT))
+        (commT (mulT (mulT (mulT (invT (h i 1 a)) (v i 2)) (h i 1 a))
+          (invT (v i 2))) (v i 3)).equal oneT))
 
 /-- The existential table followed by universal bad-system candidates.
 The matrix is quantifier-free: all finite conjunctions are expanded by Mathlib. -/
@@ -167,10 +167,10 @@ def BadSystem (w : Word q) (c : F) (x : F → G) (z : BadVar F A E q → G) : Pr
     d * v ij.1.2 1 * d⁻¹ * (v ij.1.2 1)⁻¹ = 1) ∧
   (∀ i : Fin (Fintype.card F + 1),
     v i 0 * v i 1 = x c ∧
-    (∀ j : Fin 2, v i 0 * (v i (if j = 0 then 1 else 2))⁻¹ = p (i, .inl j)) ∧
+    (∀ j : Fin 2, v i 0 * (v i (if j = 0 then 2 else 3))⁻¹ = p (i, .inl j)) ∧
     (∀ a : A, x a.1 * (h i 1 a)⁻¹ = p (i, .inr (1, a))) ∧
-    (∀ a : A, let d := (h i 1 a)⁻¹ * v i 1 * h i 1 a * (v i 1)⁻¹
-      d * v i 2 * d⁻¹ * (v i 2)⁻¹ = 1))
+    (∀ a : A, let d := (h i 1 a)⁻¹ * v i 2 * h i 1 a * (v i 2)⁻¹
+      d * v i 3 * d⁻¹ * (v i 3)⁻¹ = 1))
 
 /-- The finite multiplication table really says injective and multiplicative. -/
 theorem realize_tableFormula (x : F → G) :
@@ -313,10 +313,10 @@ theorem projection_obstruction (w : Word q) (c : F) (hc : c ≠ 1)
       let d := (h first 0 a)⁻¹ * v ij.1.1 1 * h first 0 a * (v ij.1.1 1)⁻¹
       d * v ij.1.2 1 * d⁻¹ * (v ij.1.2 1)⁻¹ = 1) ∧
     (∀ i, v i 0 * v i 1 = x c ∧
-      (∀ j : Fin 2, v i 0 * (v i (if j = 0 then 1 else 2))⁻¹ = p (i, .inl j)) ∧
+      (∀ j : Fin 2, v i 0 * (v i (if j = 0 then 2 else 3))⁻¹ = p (i, .inl j)) ∧
       (∀ a : A, x a.1 * (h i 1 a)⁻¹ = p (i, .inr (1, a))) ∧
-      (∀ a : A, let d := (h i 1 a)⁻¹ * v i 1 * h i 1 a * (v i 1)⁻¹
-        d * v i 2 * d⁻¹ * (v i 2)⁻¹ = 1)) at bad
+      (∀ a : A, let d := (h i 1 a)⁻¹ * v i 2 * h i 1 a * (v i 2)⁻¹
+        d * v i 3 * d⁻¹ * (v i 3)⁻¹ = 1)) at bad
   have pk : ∀ k, π (p k) = 1 := fun k => projection_kills_product π w hw _
   have halpha (a : A) : π (h first 0 a) = a.1 := by
     have h' := congrArg π (bad.1 a)
@@ -328,11 +328,21 @@ theorem projection_obstruction (w : Word q) (c : F) (hc : c ≠ 1)
     intro a
     have h' := congrArg π (bad.2.1 a ⟨(i,j), hij⟩)
     simpa only [map_mul, map_inv, map_one, halpha, ← heq] using h'
+  have hv2 (k : Fin 2) : π (v i 0) = π (v i (if k = 0 then 2 else 3)) := by
+    have h' := congrArg π ((bad.2.2 i).2.1 k)
+    simp only [map_mul, map_inv, pk] at h'
+    exact mul_inv_eq_one.mp h'
+  have hpair (g : A) : π (h i 1 g) = g.1 := by
+    have h' := congrArg π ((bad.2.2 i).2.2.1 g)
+    simp only [map_mul, map_inv, hx, pk] at h'
+    exact (mul_inv_eq_one.mp h').symm
   have hv : π (v i 0) = 1 := by
-    have h' := congrArg π ((bad.2.2 i).2.1 0)
-    simp only [↓reduceIte, map_mul, map_inv, pk, di,
-      inv_one, mul_one] at h'
-    exact h'
+    apply rigid
+    intro g
+    have h' := congrArg π ((bad.2.2 i).2.2.2 g)
+    have hr : π (v i 2) = π (v i 0) := by simpa using (hv2 0).symm
+    have ht : π (v i 3) = π (v i 0) := by simpa using (hv2 1).symm
+    simpa only [map_mul, map_inv, map_one, hpair, hr, ht] using h'
   have hc' := congrArg π (bad.2.2 i).1
   simp only [map_mul, hx, hv, di, one_mul] at hc'
   exact hc hc'.symm
@@ -349,7 +359,6 @@ def RTest (w : Word q) (x : F → G) {ι : Type} [LinearOrder ι]
 estimates. This is the algebraic endpoint of a dynamical construction. -/
 theorem assemble_badSystem (w : Word q) (c : F) (x : F → G)
     (a v r t : Fin (Fintype.card F + 1) → G)
-    (ha : ∀ i, r i = a i)
     (hall : RTest (A := A) (E := E) w x a)
     (heq : ∀ i, v i * a i = x c)
     (hvr : ∀ i, LawBound (E := E) w (v i * (r i)⁻¹))
@@ -371,14 +380,14 @@ theorem assemble_badSystem (w : Word q) (c : F) (x : F → G)
           ((![r i, t i] : Fin 2 → G) k)⁻¹
         d * (![r i, t i] : Fin 2 → G) l * d⁻¹ * ((![r i, t i] : Fin 2 → G) l)⁻¹ = 1 := by
     simpa [hh] using Classical.choose_spec (hrt i g)
-  let vv : Fin (Fintype.card F + 1) → Fin 3 → G := fun i j =>
-    if j = 0 then v i else if j = 1 then a i else t i
+  let vv : Fin (Fintype.card F + 1) → Fin 4 → G := fun i j =>
+    if j = 0 then v i else if j = 1 then a i else if j = 2 then r i else t i
   have bounds (k : CertIndex F A) : LawBound (E := E) w
       (match k.2 with
-      | .inl j => vv k.1 0 * (vv k.1 (if j = 0 then 1 else 2))⁻¹
+      | .inl j => vv k.1 0 * (vv k.1 (if j = 0 then 2 else 3))⁻¹
       | .inr (j,g) => x g.1 * (hh k.1 j g)⁻¹) := by
     rcases k with ⟨i, j | ⟨j,g⟩⟩
-    · fin_cases j <;> simp [vv, ← ha i, hvr i, hvt i]
+    · fin_cases j <;> simp [vv, hvr i, hvt i]
     · fin_cases j
       · simpa [hh] using (Classical.choose_spec (hall g)).1
       · exact (h1 i g).1
@@ -403,7 +412,7 @@ theorem assemble_badSystem (w : Word q) (c : F) (x : F → G)
       exact (args_spec (i, .inr (1,g))).symm
     · intro g
       have h := (h1 i g).2 0 1 (by decide)
-      simpa [vv, ← ha i] using h
+      simpa [vv] using h
 
 /-- If the projection has a section on the table, the sentence is true. -/
 theorem separator_of_projection (w : Word q) (c : F) (hc : c ≠ 1)
@@ -439,13 +448,15 @@ structure DynamicalInterface (w : Word q) (c : F) (x : F → G) where
   supported : Stabilizer → G → Prop
   tuple : Fin (Fintype.card F + 1) → G
   v : Fin (Fintype.card F + 1) → G
+  r : Fin (Fintype.card F + 1) → G
   t : Fin (Fintype.card F + 1) → G
   stabilizer : Fin (Fintype.card F + 1) → Stabilizer
   proper_stabilizer : ∀ i, proper (stabilizer i)
   support_tuple : ∀ i, supported (stabilizer i) (tuple i)
+  support_r : ∀ i, supported (stabilizer i) (r i)
   support_t : ∀ i, supported (stabilizer i) (t i)
   factor : ∀ i, v i * tuple i = x c
-  close_tuple : ∀ i, LawBound (E := E) w (v i * (tuple i)⁻¹)
+  close_r : ∀ i, LawBound (E := E) w (v i * (r i)⁻¹)
   close_t : ∀ i, LawBound (E := E) w (v i * (t i)⁻¹)
   conjugator_tuple : A → G
   approx_tuple : ∀ g, LawBound (E := E) w (x g.1 * (conjugator_tuple g)⁻¹)
@@ -455,19 +466,18 @@ structure DynamicalInterface (w : Word q) (c : F) (x : F → G) where
   conjugator_pair : Fin (Fintype.card F + 1) → A → G
   approx_pair : ∀ i g, LawBound (E := E) w (x g.1 * (conjugator_pair i g)⁻¹)
   commute_pair : ∀ i g,
-    let d := (conjugator_pair i g)⁻¹ * tuple i * conjugator_pair i g * (tuple i)⁻¹
+    let d := (conjugator_pair i g)⁻¹ * r i * conjugator_pair i g * (r i)⁻¹
     d * t i * d⁻¹ * (t i)⁻¹ = 1
 
 /-- The interface actually constructs a solution, rather than postulating one. -/
 theorem DynamicalInterface.build_badSystem (w : Word q) (c : F) (x : F → G)
     (D : DynamicalInterface (A := A) (E := E) w c x) :
     ∃ z : BadVar F A E q → G, BadSystem w c x z := by
-  apply assemble_badSystem w c x D.tuple D.v D.tuple D.t
-  · intro i; rfl
+  apply assemble_badSystem w c x D.tuple D.v D.r D.t
   · intro g
     exact ⟨D.conjugator_tuple g, D.approx_tuple g, D.commute_tuple g⟩
   · exact D.factor
-  · exact D.close_tuple
+  · exact D.close_r
   · exact D.close_t
   · intro i g
     refine ⟨D.conjugator_pair i g, D.approx_pair i g, ?_⟩
