@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Z}{\mathbb Z}
+\title{First-order recognition of long periodic-orbit counts\\ in mixing shifts of finite type}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $m\ge 7$ we construct a pure-group $\exists\forall$ sentence
+$\Phi_m$. If $X$ is a nontrivial two-sided mixing shift of finite type and
+$H$ has finite index in $\Aut(X,\sigma)$, then for every sufficiently large
+$m$, the sentence $\Phi_m$ holds in $H$ exactly when $X$ has $m$ orbits of
+some least period. Consequently the first-order theory of $H$ determines
+the least-period orbit counts for all sufficiently large periods. The proof
+uses the finite actions of Brix and Bruce and replaces their unbounded
+marker refinements by bounded systems of group equations.
+\end{abstract}
+
+\section{Statement and scope}
+
+Write $p_n(X)=|\Fix(\sigma^n)|$ and let $o_n(X)$ be the number of orbits of
+least period $n$. Thus $p_n(X)=\sum_{d\mid n}d\,o_d(X)$. A nontrivial
+mixing shift of finite type (SFT) has positive entropy. A finite-index
+subgroup below may be nonnormal.
+
+\begin{theorem}\label{thm:recognition}
+There is a computable family $(\Phi_m)_{m\ge7}$ of $\exists\forall$
+sentences in the pure language of groups with the following property.
+For each nontrivial mixing SFT $(X,\sigma)$ and each finite-index
+$H\le\Aut(X,\sigma)$, there is $m_0$ such that, for $m\ge m_0$,
+\[
+ H\models\Phi_m\quad\Longleftrightarrow\quad
+ m=o_d(X)\text{ for some }d\ge1.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:tail}
+Let $X,Y$ be nontrivial mixing SFTs and let $H_X,H_Y$ have finite index
+in their respective automorphism groups. If $H_X$ and $H_Y$ are
+elementarily equivalent, then $o_n(X)=o_n(Y)$ for all sufficiently large
+$n$. In particular, unequal entropies imply that a pure-group
+$\exists\forall$ sentence separates the groups, in one direction or the
+other.
+\end{corollary}
+
+Brix and Bruce recognize the action on a long periodic orbit set by asking
+for a factorization of $\Alt(m)\hookrightarrow\Sym(m)$ through $H$
+\cite[Theorem~3.1]{bb}. A quantifier over homomorphisms from $H$ to a finite
+group is unavailable in the pure group language. We replace this test by a
+finite obstruction. For a prescribed copy of $\Alt(m)$, any solution of
+the obstruction would also give a solution in $\Sym(m)$ under a
+compatible homomorphism, which the group equations rule out. When the
+degree is absent, witnesses exist for every copy of $\Alt(m)$ in $H$.
+
+A flip conjugacy $h\sigma_Xh^{-1}=\sigma_Y^{-1}$ induces an isomorphism by
+conjugation. For example, the positive matrix
+$\bigl(\begin{smallmatrix}65&7\\24&67\end{smallmatrix}\bigr)$
+and its transpose define nonconjugate mixing edge shifts with such a flip
+\cite[Example~9.6]{bjkr}. For shifts unrelated by a flip, the theorem
+guarantees separation when their least-period orbit counts differ
+infinitely often. The full three-shift and the edge shift of
+$\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$ have periodic
+point counts $3^n$ and $3^n+1$, respectively, yet the same $o_n$ for every
+$n>1$. Their elementary equivalence remains undecided by this argument.
+The one-point shift is separated from every nontrivial case by the
+existence of a nonidentity group element.
+
+\section{Group laws and periodic actions}\label{sec:laws}
+
+Fix $m\ge 7$, write $A=\Alt(m)$ and $F=\Sym(m)$, and put
+$e=\operatorname{lcm}(1,\ldots,m)$. For group words $w$ and
+$x^e$, a product of length at most $L$ in their values and inverses will
+be denoted by the predicate $P_L$. This is an existential group formula.
+Conjugates of such products have the same bound, and the identity pads
+products to any larger bound.
+They can also be encoded by positive products of one word law. Put
+$f(\mathbf u,z)=w(\mathbf u)z^e$ and use the law
+$f(\mathbf u,z)f(\mathbf v,t)^{-1}$. Each of the original factors
+appears as a value of this word by setting the unused arguments to
+the identity. One may use the same upper bound for both lengths
+in the finite system below.
+
+\begin{lemma}\label{lem:law}
+One can choose a law $w$ of $F$ which takes the value of a specified
+$3$-cycle in $\Alt(m+1)$. There is a word $U_m$, a fixed product of $J$
+values of $w$, which takes every value in $\Alt(N)$ for every $N>m$.
+One can use $J=6\lceil 2(m+1)/3\rceil$.
+\end{lemma}
+\begin{proof}
+Let $L$ be a free group on a finite generating tuple of $\Alt(m+1)$,
+with the associated epimorphism $f$. For each of the finitely many
+evaluations $L\to F$, its kernel has image under $f$ either trivial or all
+of $\Alt(m+1)$, by normality and simplicity. A trivial image would make
+$f$ factor through a subgroup of $F$, whose order is too small. If two
+normal subgroups map onto a perfect group, so does their intersection,
+since the commutators of the two subgroups lie in the intersection.
+Inducting over the evaluations shows that the intersection of their
+kernels contains a preimage of the chosen $3$-cycle. Use it as $w$.
+Its existence also gives a terminating algorithm by enumeration of words
+and finite evaluation.
+
+Each even permutation is a product of at most six layers of disjoint
+$3$-cycles. Write it as a product of two involutions by reflecting the
+individual cycles. In an even involution, pair its transpositions and
+write each pair as two $3$-cycles. If both involutions are odd, remove one
+transposition from each and put their product between the two resulting
+even involutions. The product of the two removed transpositions uses at
+most two further layers.
+
+Put $d=m+1$. Each layer has at most $\lfloor N/3\rfloor$ triples and can
+be divided into at most $\lceil2d/3\rceil$ batches of size at most
+$\lfloor N/d\rfloor$. Indeed $N<2d\lfloor N/d\rfloor$ for $N\ge d$.
+In each batch, pad the triples to disjoint $d$-letter sets. Use a copy of
+the evaluation for the specified $3$-cycle on each set, relabeling as
+needed. Arguments in disjoint sets can be multiplied before evaluating
+$w$. This gives one $w$-value per batch, with empty batches realized by
+identity arguments. The resulting word uses fresh variables in each of
+its $J$ factors.
+\end{proof}
+
+Write $G=\Aut(X,\sigma)$ and $I=[G:H]$. For sufficiently large $m$, every
+period $d$ with $o_d\ge m$ has a split symmetric action in $G$, the
+integers $o_d\ge m$ are pairwise distinct, and $m>I$. These assertions
+use the periodic-orbit asymptotic and the parallel-edge construction
+\cite[equation~(2.1) and Lemmas~2.10 and 3.4]{bb}. The image of each such section on
+$\Alt(o_d)$ lies in $H$. Indeed an action on the $I$ cosets is trivial on
+this alternating group, by simplicity and the order bound.
+
+\begin{lemma}\label{lem:joint}
+For a cutoff $T$, let $Q_T$ be the image of $H$ on the orbit sets of
+least periods $1,\ldots,T$. For every $i\le T$ with $o_i\ge m$, the copy
+of $\Alt(o_i)$ supported at coordinate $i$ belongs to $Q_T$.
+\end{lemma}
+\begin{proof}
+The derived group of $Q_T$ projects onto $\Alt(o_i)$ at coordinate $i$,
+and onto $\Alt(o_j)$ at every other coordinate $j$ with $o_j\ge m$.
+For each $j\ne i$, the kernel of projection at $j$ in this derived
+group has image trivial or full at $i$. If trivial, projection at $i$
+would factor through the image at $j$. For $o_j<m$ that image is too
+small. For $o_j\ge m$ it is a nonisomorphic simple alternating group.
+The kernels therefore all project onto $\Alt(o_i)$. Their intersection
+does too, by the perfectness argument in Lemma~\ref{lem:law}. The
+intersection consists of elements supported at $i$.
+\end{proof}
+
+\begin{lemma}\label{lem:stabilizers}
+Suppose in addition that $m$ is absent from the orbit counts of $X$.
+Let $s:A\hookrightarrow H$ be any embedding and $W\subsetneq X$ be any
+proper subshift. There is $K$ depending only on $m$ such that for every
+$\gamma\in A$ there is $h_\gamma\in H$ fixing $W$ pointwise with
+$P_K(s(\gamma)h_\gamma^{-1})$ in $H$.
+\end{lemma}
+\begin{proof}
+Let $P_{\le T}(X)$ be the set of points of least period at most $T$.
+The action of $A$ is trivial on orbit sets of size smaller than $m$,
+by simplicity and the order bound. It is even on all others by
+perfectness. By Lemmas~\ref{lem:law} and \ref{lem:joint}, its action on
+the orbit sets through cutoff $T$ can be matched by $J$ values of $w$ in
+$H$. Plug the simultaneous coordinate evaluations of $U_m$ into $Q_T$
+and lift each of its arguments to $H$.
+
+Consider the image of $H$ on the points of $P_{\le T}(X)$.
+The kernel of its projection to $Q_T$ is a subgroup of the product of
+the cyclic orbit rotation groups, so is abelian. Write the image of
+each $s(\gamma)$ as a product of a rotation discrepancy and the image of
+its matching $J$ word values. For a commutator of two such images,
+expand the four terms and collect the word values to one side by
+conjugation. There are at most $4J$ values or inverses. The remainder is
+a commutator of the two discrepancies, hence trivial. Since the fixed
+finite group $A$ is perfect, all its elements are products of at most
+$k=|A|-1$ commutators, by taking shortest paths in the Cayley graph
+with all commutators as generators. Thus $s(\gamma)$ agrees on all the points of
+$P_{\le T}(X)$ with a product $b$ satisfying $P_{4Jk}(b)$.
+
+Choose a prime $Q>m$. Take $T$ so large that
+$(Q+1)o_n(W)+2\le o_n(X)$ for all $n>T$. The construction of
+\cite[Lemma~2.11]{bb}, with prime $Q$, extends the embedding
+$b^{-1}s(\gamma)|_W$, which fixes $W\cap P_{\le T}(X)$, by a product of
+two prescribed cycles on auxiliary subsystems. More precisely, the
+proof gives automorphisms $U,V\in G$ extending the prescribed
+$Q$-cycles there, so their restrictions are unchanged by raising to a
+power congruent to $1$ modulo $Q$. Choose a positive integer $a$ with
+$ae^2\equiv1\pmod Q$. Since the coset action of $G$ on $G/H$ has
+exponent dividing $e$, $U^e,V^e\in H$. Consequently $U^{ae^2}$ and
+$V^{ae^2}$ are $e$-th powers of elements of $H$. The product
+$V^{-ae^2}U^{ae^2}$ agrees on $W$ with $b^{-1}s(\gamma)$. If $W$
+consists only of the matched periodic points, use the identity in this
+step. This yields a product $b'$ with $P_{4Jk+2}(b')$ agreeing with
+$s(\gamma)$ on $W$. Take $h_\gamma=(b')^{-1}s(\gamma)$ and
+$K=4Jk+2$.
+\end{proof}
+
+\section{A finite system for comparison of local maps}\label{sec:logic}
+
+Fix $p$, the largest odd prime at most $m$, and fix a $p$-cycle $c\in A$.
+Set $\ell=\min\{l\ge2:p^l>m\}$ and $B=\ell J$. In the following
+formulas $\mathbf x=(x_\gamma)_{\gamma\in A}$ is indexed by the finite
+multiplication table of $A$. Let $R(\mathbf x;a_1,\ldots,a_s)$ say that
+there exist $h_\gamma$ for all $\gamma\in A$ such that
+\begin{align*}
+ &P_K(x_\gamma h_\gamma^{-1}) &&(\gamma\in A),\\
+ &[h_\gamma^{-1}a_i h_\gamma a_i^{-1},a_j]=1
+ &&(\gamma\in A,\ 1\le i<j\le s).
+\end{align*}
+Put $M=|F|+1$. Let $D(\mathbf x)$ assert a solution in
+$a_i,v_i,r_i,t_i$, $1\le i\le M$, of
+\begin{align*}
+ &R(\mathbf x;a_1,\ldots,a_M),\\
+ &x_c=v_i a_i,\qquad
+ P_B(v_i r_i^{-1}),\qquad P_B(v_i t_i^{-1}),\qquad
+ R(\mathbf x;r_i,t_i) &&(1\le i\le M).
+\end{align*}
+Define the sentence
+\[
+ \Phi_m\;=\;\exists\mathbf x\,
+ \bigl(\mathrm{Table}_A(\mathbf x)\ \land\ \neg D(\mathbf x)\bigr),
+\]
+where $\mathrm{Table}_A$ includes distinctness and the multiplication
+table. Every bounded product and comparison condition in $D$ can be
+expanded using a finite tuple of witnesses and quantifier-free
+conditions. Thus $\Phi_m$ is $\exists\forall$.
+
+\begin{lemma}\label{lem:exclude}
+If $A\xrightarrow{s}H\xrightarrow{\rho}F$ factors the usual
+inclusion, then $H\models\Phi_m$.
+\end{lemma}
+\begin{proof}
+Use $x_\gamma=s(\gamma)$. In the image under $\rho$, $R$ forces
+$h_\gamma$ to have image $\gamma$. If two entries compared by $R$ have
+the same image $d$, its relations imply that $d$ commutes with every
+$A$-conjugate of $d$. These conjugates generate an abelian normal
+subgroup of $\langle A,d\rangle$. A nontrivial normal subgroup of
+this group contains $A$, since $A$ is simple and its centralizer in
+$F$ is trivial. Thus $d=1$. Among $M$ entries at least two images
+coincide, so some $a_i$ has trivial image. For every $i$ the two
+residuals $r_i,t_i$ necessarily have the same image as $v_i$. Their
+comparison forces that image to be trivial. A solution of $D$ would
+give $\rho(x_c)=1$, contrary to $\rho(x_c)=c$.
+\end{proof}
+
+Here is the finite use of the local commutation estimate. We may work
+in any conjugate presentation of $X$. Let $W\subsetneq X$ be proper
+and $q$ a letter factor. Suppose that a family $f_R\in H$ preserves $q$
+and maps $W$ onto itself. Impose two local conditions.
+\begin{itemize}
+\item Given $q(x)$, a window of fixed radius in $x$ determines
+$(f_Rx)_0$, where the radius is independent of $R$.
+\item Whenever $f_R$ changes a symbol, the centered windows of both
+input and output of a radius tending to infinity with $R$ occur in $W$.
+\end{itemize}
+Under the hypothesis of Lemma~\ref{lem:stabilizers}, for every
+prescribed finite length one can choose an increasing list of parameters
+$R_i$ whose maps satisfy $R(\mathbf x;f_{R_1},\ldots,f_{R_s})$.
+Indeed, take the $h_\gamma$ from that lemma. By the local calculation in
+\cite[Lemma~3.6, equation (3.3)]{bb}, for sufficiently large $R_i$ the
+map $u_{i,\gamma}=h_\gamma^{-1}f_{R_i}h_\gamma f_{R_i}^{-1}$ preserves
+$q$. It fixes $W$ pointwise because $f_{R_i}$ preserves $W$ and
+$h_\gamma$ fixes $W$ pointwise. The same calculation shows that
+$u_{i,\gamma}$ commutes with every $f_R$ for sufficiently large $R$.
+Inductively choose each next parameter beyond the finitely many
+thresholds from earlier comparisons. This works even though the
+thresholds themselves depend on the automorphisms.
+
+\section{Compressing the boundary permutations}\label{sec:markers}
+
+We use the setting of Brix and Bruce's marked-interval construction
+\cite[Lemma~3.7]{bb}. There are marked intervals of finitely many types,
+chosen by a shift-equivariant local rule and disjoint except possibly
+at endpoints. A filling can be changed independently inside each
+interval without changing the types, intervals or endpoints. A boundary
+map $v$ acts by permutations of the fillings of order dividing $p$.
+Assume $p>I$ and that some point has no intervals. We show that $v$ supplies residuals
+$r,t$ in $H$ with
+\[
+ P_B(vr^{-1}),\qquad P_B(vt^{-1}),\qquad R(\mathbf x;r,t).
+\tag{*}\label{eq:residual}
+\]
+The hypotheses of Lemma~\ref{lem:stabilizers} continue to be in force.
+
+For each type, normalize each nontrivial filling cycle to a chosen
+representative, recording the index in $\Z/p\Z$ at the interval's left
+endpoint. Record a slot at each such endpoint. Distinct slots have
+distinct positions. The code is a conjugacy onto its image, since the
+normalized point and the indices recover the original fillings. Closedness
+gives independence for simultaneous replacements at infinitely many
+slots, by taking limits of finite replacements. Let $q$ forget the
+indices, retaining the normalized point and the slot locations. The
+boundary map adds $1$ to the index at every slot. If there are no slots,
+take $r=t=1$.
+
+The factor $q(X)$ has a slot-free point and a point with a slot. It is
+mixing and has dense periodic points. Choose a dense aperiodic point
+with $\ell$ slots at distinct offsets in $[-b,b]$, shifting one of the
+slots to the origin. Such a point exists because a periodic point with a
+slot gives words with arbitrarily many slots. Enlarge the centered
+window of this point to a marker word with no two occurrences at
+center distances $1,\ldots,2b$. For each such distance the aperiodic
+point disagrees with its translate somewhere, so a finite enlargement
+excludes all these overlaps.
+
+For $S\ge b$, assign every site within distance $S$ of a marker center
+to the nearest such center, breaking ties to the left. The cells are
+disjoint and bounded by $2S+1$ sites. Each contains the $\ell$ specified
+slots of its own center, by the spacing. The cells and their slots
+depend on a bounded window in $q(x)$ and the rule is translation
+equivariant. In each cell, group the slots in order into complete
+$\ell$-tuples and a tail of length $j<\ell$. There is a diagonal action
+of $\Alt(p^\ell)$ on the label assignments of the complete tuples.
+Its element translating all $\ell$ indices by one updates all complete
+tuples. For each $1\le j<\ell$, use a separate diagonal action on the
+last $\ell$ slots of the cells with tail length $j$. Its element
+translating the last $j$ indices by one updates precisely those tails.
+Each action is well defined by disjoint tuples and independent slot
+labels. The selected translations are even, since they have odd order.
+Each alternating group acts through $H$, by the coset action bound,
+and each selected element is a product of $J$ word values by
+Lemma~\ref{lem:law}. The layers may use the same positions across
+layers, but their selected translations commute and make the stated
+updates.
+
+Let $b_S$ be their product. It satisfies $P_B(b_S)$ and agrees with
+$v$ on the labels in the cells. The residual $f_S=b_S^{-1}v$ changes
+only slots at distance greater than $S$ from any marker. It preserves
+$q$ and the proper subshift $W$ without the marker. At a changed site
+the input and output words of radii tending to infinity occur in $W$.
+For a fixed radius $t$, a counterexample for unbounded $S$ could be
+centered and passed to a convergent subsequence with a fixed
+$t$-window. Its limit has no marker, since the letter factor is
+unchanged and the distances tend to infinity. This contradicts the
+absence of the window from $W$. The rule given $q(x)$ uses just the
+current label. Thus $f_S$ meets the local comparison conditions from
+Section~\ref{sec:logic}. In addition $f_S^p=1$, so $f_S\in H$ when
+$p>I$. Choose two stages by that comparison. They give
+\eqref{eq:residual}.
+
+\section{Recognition and the orbit-count invariant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recognition}]
+Take $m$ large enough for the period assumptions in Section~\ref{sec:laws}.
+Choose once and for all $j$ with $p_j(X)>0$. Enlarge the bound on $m$
+so that the chosen odd prime $p$ exceeds $I$, $p_j(X)$, and one plus the
+degree of the determinant polynomial $D_X(t)$ of $X$. This is possible
+as the largest prime at most $m$ tends to infinity.
+
+If $m=o_d(X)$, Brix and Bruce's parallel-edge section on the least-period
+$d$ orbits restricts to a section of $A$ in $H$, by the coset action.
+Lemma~\ref{lem:exclude} gives $\Phi_m$.
+
+Suppose that $m$ is absent. Fix an arbitrary embedding of $A$ with
+multiplication tuple $\mathbf x$. The element $g=x_c$ has order $p$ and
+fixes $\Fix(\sigma^j)$ pointwise, because that set has fewer than $p$
+points. Apply the one-block recoding and stable-image argument of
+\cite[proof of Theorem~3.1]{bb}. In the resulting vertex presentation,
+$g$ permutes the vertices and, in the induced graph on moved vertices,
+the numbers of length-$L$ paths depend only on the $g$-orbits of the
+endpoints for a suitable $L$. For this conclusion the stable image of
+the adjacency matrix has dimension $\deg D_X$. A rational operator
+of order dividing $p$ on that image is trivial because the nontrivial
+cyclotomic factor has degree $p-1>\deg D_X$. As in that proof, the
+image of $g-1$ is supported on the moved vertices and is killed by
+the $L$-th power of the adjacency matrix. This gives invariance in
+each endpoint separately.
+
+The path construction of \cite[Lemma~3.8]{bb} now gives, for arbitrarily
+large $R$, a factorization $g=v_Ra_R$. The deep-run maps $a_R$ preserve
+the letter factor recording moved versus fixed vertices and the proper
+subshift of points using only moved vertices. Their changed windows
+lie progressively deeper in that subshift's language, and their
+calculation given the letter factor uses windows of radius $L$.
+Their order divides $p$, so these maps and $v_R$ lie in $H$. The
+boundary maps $v_R$ permute the independent fillings of finitely typed
+bounded intervals as in Section~\ref{sec:markers}. A point fixed by
+$g$ has no marked interval. These are geometric conclusions of the
+path construction, obtained before its use of a finite quotient.
+
+Choose $M$ deep-run maps by the finite comparison argument in
+Section~\ref{sec:logic}. For each of their boundary maps, use
+Section~\ref{sec:markers} to supply the comparison of two residuals.
+Together these data solve $D(\mathbf x)$. Every copy of $A$ has such
+witnesses, so $H\not\models\Phi_m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tail}]
+Elementary equivalence and the theorem give equality of the sets of
+sufficiently large orbit counts. The sequences are eventually strictly
+increasing, with $o_n(X)\sim\lambda_X^n/n$ and
+$o_n(Y)\sim\lambda_Y^n/n$, where the Perron values exceed one.
+Ordering their common tail gives $o_n(X)=o_{n+j}(Y)$ eventually for
+a fixed integer $j$. Ratios of successive terms give
+$\lambda_X=\lambda_Y=\lambda$. Comparing the two asymptotics then
+gives $\lambda^j=1$ and hence $j=0$.
+\end{proof}
+
+In particular the theory determines the nonzero adjacency eigenvalues
+that are not roots of unity, with multiplicity. Indeed,
+\[
+ D_X(t)=\det(1-tM_X)=\prod_{n\ge1}(1-t^n)^{o_n(X)}.
+\]
+Equality of the orbit tails means that $D_X/D_Y$ is a finite product
+of integer powers of the factors $1-t^n$. Conversely every such factor
+is cyclotomic, and every cyclotomic polynomial is an integer product
+of these factors as a rational function. Thus equality of the orbit
+tails is equivalent to equality of the stated multisets. The theorem
+separates all pairs with different such multisets, including pairs
+of full shifts with different alphabet sizes. The binary--ternary
+pair was explicitly asked about in \cite[Section~6.2]{salo}.
+
+For that pair one can already take $m=8$. In the binary shift the
+orbit counts through period six are $2,1,2,3,6,9$, and they strictly
+increase from period six onwards. For every $d\ge6$ the parallel-edge
+model $V(d,o_d)$ has orbit-count ratio at period $di$ at most
+$2d(1/d)^i\le 1/3$ for $i\ge2$, so those periods have split actions.
+The determinant polynomial has degree one and the shift has two
+fixed points, so the chosen $p=7$ suffices for the binary exclusion.
+The ternary shift has eight orbits of least period three. The model
+$V(3,8)$ has entropy below $\log 3$ and its period-$3i$ orbit-count
+ratio is at most $6(8/27)^i<1$ for $i\ge2$. The parallel-edge
+construction thus gives the split action already at period three.
+
+In this class the use of quantifier alternation is necessary. A
+finite-index subgroup $H$ is residually finite by the periodic actions.
+It contains every finite group, since it contains alternating groups
+of arbitrarily high degree by the parallel-edge sections and the coset
+action bound. A quantifier-free condition on a witnessing tuple can
+be preserved in a finite quotient by separating the finitely many
+nonidentity word values. Embedding the finite quotient into any other
+such subgroup preserves that condition. Consequently all these
+subgroups have the same existential theory and the same universal
+theory.
+
+\section{First-order definitions of the orbit-action kernels}
+
+Fix $m\ge8$ and call a pair $(X,H)$ eligible for this section if it
+satisfies the largeness conditions used in the proof of
+Theorem~\ref{thm:recognition}. Explicitly, the orbit counts at least
+$m$ occur at distinct periods with the split symmetric actions in
+$G$, the chosen prime $p$ exceeds $I$, and some $j$ satisfies
+$0<p_j(X)<p$ with $1+\deg D_X<p$. Assume also $m=o_d(X)$, so $d$ is
+unique. Write $\pi_d$ for the action on the least-period $d$ orbits.
+
+\begin{theorem}\label{thm:kernel}
+For each fixed $m\ge8$ there is a parameter-free pure-group formula
+$\kappa_m(g)$ such that for every eligible pair $(X,H)$,
+\[
+ H\models\kappa_m(g)\quad\Longleftrightarrow\quad
+ g\in\ker(\pi_d|_H).
+\]
+The formula may be taken to be $\exists\forall$. Its proof of
+existence uses compactness.
+\end{theorem}
+
+\begin{proof}
+First consider an ultraproduct $\mathcal H=\prod_{\mathcal U} H_i$ of
+eligible pairs, with $m=o_{d_i}(X_i)$. A sequence of subshifts
+$W_i\subsetneq X_i$ specifies the subgroup
+$S_W=\prod_{\mathcal U}(H_i)_{(W_i)}$, where $(H_i)_{(W_i)}$ is the
+pointwise stabilizer. Suppose $\rho:\mathcal H\to F$ maps a
+multiplication-table copy of $A$ to its standard image. We show that
+$\ker\rho$ is the kernel of the ultraproduct of the $\pi_{d_i}|_{H_i}$,
+using arbitrary labels for their actions on $m$ orbits. This ultraproduct
+action takes values in $F$ since $F$ is finite.
+
+If $\rho(S_W)$ contains $A$ for every sequence of proper subshifts,
+choose representatives of the table copy in the factors. By
+\L o\'s's theorem they form copies of $A$ on a set in $\mathcal U$.
+Use the deep-run construction in each such factor. For the resulting
+sequence $W_i$ of deep-run subshifts, choose $h_\gamma\in S_W$ with
+$\rho(h_\gamma)=\gamma$. Perform the local comparison from
+Section~\ref{sec:logic} coordinatewise, choosing $M$ stages for the
+representatives of the $h_\gamma$. Repeat for two residuals of each
+boundary family, with its sequence of marker-free subshifts. Here
+comparison uses the equalities $\rho(h_\gamma)=\gamma$ directly.
+The products separating the residuals from their boundary maps are
+killed by $\rho$, since they are values of a fixed product of law
+words. The repeated-value argument in Lemma~\ref{lem:exclude} forces
+the marked $p$-cycle to have trivial image, a contradiction.
+
+There is therefore a sequence $W_i$ with $\rho(S_W)$ missing $A$.
+Take relative-extension cutoffs $T_i\ge d_i$ for these subshifts using
+the fixed prime $Q>m$, as in Lemma~\ref{lem:stabilizers}.
+For an element fixing all points up to the coordinatewise cutoff, its
+restriction to $W_i$ can be matched by two $e$-th powers in $H_i$.
+These powers are killed by $\rho$. The image of the pointwise periodic
+kernel is thus contained in $\rho(S_W)$ and normal in $\rho(\mathcal H)$.
+Since it misses $A$, it is trivial. Consequently $\rho$ factors
+through the ultraproduct of the finite periodic-point images. It also
+kills the abelian normal subgroup of orbit rotations, so it factors
+through $\prod_{\mathcal U}Q_{T_i}$.
+
+In each $Q_{T_i}$, the product of the supported alternating groups
+at degrees greater than $m$ is normal. Every element of that product
+is a value of $U_m$ by Lemmas~\ref{lem:law} and~\ref{lem:joint}. Its
+ultraproduct is killed by $\rho$. The kernel of restriction to all
+coordinates of degree at most $m$, modulo this product, embeds into
+the product of the remaining sign groups and is abelian.
+Thus $\rho$ factors through the restriction to degrees at most $m$.
+In this restriction, the kernel of the degree-$m$ coordinate embeds
+in a product of symmetric groups on fewer than $m$ letters. All
+such products satisfy the law of $\Sym(m-1)$ from
+Lemma~\ref{lem:law} which fails in $A$. The law holds in the
+ultraproduct of these kernels and in its image under $\rho$. The
+image therefore misses $A$ and, by normality, is trivial. We have
+proved that $\rho$ factors through the standard degree-$m$ action.
+The induced map of its image is injective, since that image contains
+$A$. Killing $A$ would give an image of order at most two, and any
+nontrivial normal kernel in an intermediate group contains $A$.
+
+Let $\Theta_k(\mathbf x,g)$ assert that every finite system of
+multiplication equations and equalities with the named entries
+$\mathbf x,g$ and at most $k$ auxiliary variables, holding for an
+auxiliary tuple, can be satisfied in $F$ with $x_\gamma$ assigned
+$\gamma$ and $g$ assigned $1$. This is a universal group formula.
+Equivalently, universally forbid the finitely many systems with no
+such assignment.
+
+Suppose no uniform $k$ makes
+$\exists\mathbf x\,(\mathrm{Table}_A(\mathbf x)\land
+\Theta_k(\mathbf x,g))$ imply $g\in\ker\pi_d$ on all eligible pairs.
+Take counterexamples for all $k$ and form a nonprincipal ultraproduct.
+The named $g$ survives in the ultraproduct degree-$m$ action. Every
+finite set of multiplication constraints for a homomorphism to $F$
+with the prescribed values is satisfiable by the $\Theta_k$ tests for
+large $k$. Compactness of $F^{\mathcal H}$ supplies a homomorphism
+$\rho$ extending those values, including $\rho(g)=1$. This
+contradicts the kernel assertion. For a uniform $k$ that works, the
+reverse implication uses the actual degree-$m$ split action and one
+of its sections. The displayed formula with this $k$ is $\kappa_m$.
+\end{proof}
+
+Finite intersections of the kernels in Theorem~\ref{thm:kernel}
+form a neighborhood basis for the topology from the long
+periodic-orbit permutations. Their intersection is
+$H\cap\langle\sigma\rangle$ by Boyle and Krieger's orbit criterion
+\cite[Theorem~2.7]{bb}. Thus the corresponding Hausdorff quotient
+has a basis induced by parameter-free subgroup definitions in $H$.
+This topology uses the permutation of orbits and forgets the
+rotations within each orbit.
+For elementarily equivalent $H_X,H_Y$, use the common sufficiently
+large orbit degrees of Corollary~\ref{cor:tail}. The quotients by finite
+intersections of the corresponding kernels are isomorphic as finite
+groups with the individual kernels distinguished, because their
+finite diagrams are first-order. The isomorphisms can be chosen
+coherently by compactness of the tree of finite choices. It follows
+that the two completions for this orbit topology are isomorphic,
+with their long orbit kernels preserved.
+
+\section{A separate test for some equal-count pairs}
+
+Equal orbit-count tails do not imply elementary equivalence. For
+example, the positive unimodular matrices
+\[
+ A_0=\begin{pmatrix}1&2\\2&5\end{pmatrix},
+ \qquad
+ B_0=\begin{pmatrix}1&1\\4&5\end{pmatrix}
+\]
+both have characteristic polynomial $u^2-6u+1$, so their edge shifts
+have the same $p_n$ for every $n$. Their full automorphism groups
+are distinguished by the sentence
+\[
+ \exists g\; \bigl(g^2\in Z(G)\ \land\ g^2\notin Z(G)^2\bigr),
+\]
+where belonging to the center is a universal group formula and
+$Z(G)^2=\{z^2:z\in Z(G)\}$. By Ryan's theorem the center is generated by
+the shift \cite[Theorem~2.1]{hks}. The sentence is equivalent to the
+existence of a square root of the shift. If $g^2=\sigma^{2k+1}$, then
+$(g\sigma^{-k})^2=\sigma$, and the converse uses $\sigma\notin Z(G)^2$.
+
+The shift for $A_0=C^2$, with
+$C=\bigl(\begin{smallmatrix}0&1\\1&2\end{smallmatrix}\bigr)$, has such a
+root by grouping two consecutive edges in the edge shift for $C$.
+For $B_0$, the dimension representation would send a square root to an
+integral square root of $B_0$ on its unimodular dimension group
+\cite[Section~6]{blr}. The rational commutant of $B_0$ is the quadratic
+field $\mathbb Q[B_0]$, because $u^2-6u+1$ is irreducible. Its only square
+roots of $B_0$ are $\pm(B_0-\mathrm{id})/2$, as follows from the
+characteristic polynomial and uniqueness up to sign in a field. Both
+matrices have a nonintegral entry. The sentence therefore separates
+this pair, whose distinction lies outside Theorem~\ref{thm:recognition}.
+
+\clearpage
+\section*{Lean verification}
+
+The accompanying Lean development treats the separator as a sentence
+in Mathlib's first-order group language. Its recognition theorem uses
+an explicit interface for the dynamical construction of finite witnesses.
+The proof of Theorem~\ref{thm:recognition} above discharges that interface
+mathematically using results of Brix and Bruce. The Lean files do not
+give an end-to-end derivation from mixing and finite type. In particular,
+the relative embedding and masking results and the prime-order path
+construction are mathematical inputs. The compactness argument in
+Theorem~\ref{thm:kernel} is also outside the Lean verification. The
+repository records the checked modules and the scope of each.
+
+\begin{thebibliography}{9}
+\bibitem{bb}
+K.~A. Brix and C.~Bruce,
+\emph{Automorphism groups of mixing shifts of finite type},
+arXiv:2611.30772v1.
+\bibitem{bjkr}
+O.~Bratteli, P.~E.~T. Jorgensen, K.~H. Kim, and F.~Roush,
+\emph{Decidability of the isomorphism problem for stationary AF-algebras
+and the associated ordered simple dimension groups},
+arXiv:math/9910103v3.
+\bibitem{blr}
+M.~Boyle, D.~Lind, and D.~Rudolph,
+\emph{The automorphism group of a shift of finite type},
+Transactions of the American Mathematical Society 306 (1988), 71--114.
+\bibitem{hks}
+Y.~Hartman, B.~Kra, and S.~Schmieding,
+\emph{The stabilized automorphism group of a subshift},
+International Mathematics Research Notices 2022 (2022), 17112--17186.
+\bibitem{salo}
+V.~Salo, \emph{Universal groups of cellular automata},
+arXiv:1808.08697v1.
+\end{thebibliography}
+\end{document}
