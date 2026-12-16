@@ -1015,6 +1015,7 @@ end FirstOrderMarkers
 
 namespace FirstOrderMarkers
 
+set_option maxHeartbeats 800000 in
 /-- For odd p, every translation of the p^ℓ tuple alphabet is even.
 This applies equally to the masked remainder vectors. -/
 theorem tupleTranslation_even (p ℓ : ℕ) [NeZero p] (hp : Odd p)
