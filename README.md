@@ -2,6 +2,30 @@
 
 [Paper (PDF)](shift-reconstruction-topological.pdf) · [LaTeX source](shift-reconstruction.tex) · [Lean entry point](Rubin.lean) · [Main Lean proof](Rubin/ReconstructionAssembly.lean)
 
+## First-order periodic-orbit recognition
+
+[Paper (PDF)](first-order-mixing-sfts.pdf) · [LaTeX source](first-order-mixing-sfts.tex) · [Lean statement for subshifts](Rubin/FirstOrderSFTAssembly.lean) · [First-order sentence](Rubin/FirstOrderSFT.lean)
+
+For each sufficiently large degree \(m\), a pure-group \(\exists\forall\) sentence recognizes whether \(m\) is the number of orbits of some least period. The same sentence family works for all nontrivial mixing SFTs and their finite-index automorphism subgroups. Elementary equivalence forces the two least-period orbit sequences to agree eventually, and the paper also defines the kernels of the corresponding orbit actions by parameter-free formulas. The argument leaves general equal-tail pairs undecided. Flip-conjugate systems have isomorphic automorphism groups.
+
+The Lean development checks the sentence, its algebraic reduction, and the parts of the finite-witness construction listed below. The main reduction takes the needed dynamical inputs as hypotheses. An end-to-end derivation from mixing and finite type remains open in the formalization.
+
+| Module | Checked result |
+| --- | --- |
+| [FirstOrderSFT.lean](Rubin/FirstOrderSFT.lean) | The actual first-order sentence, its realization, the finite obstruction, and recognition assuming the construction interface. The table is indexed by the alternating subgroup and the finite pigeonhole argument uses the symmetric target. |
+| [FirstOrderSFTAssembly.lean](Rubin/FirstOrderSFTAssembly.lean) | Alternating-group rigidity, selection of finitely many ordered stages, and recognition on the symbolic automorphism group under explicit split-action and missing-degree hypotheses. |
+| [FirstOrderAlternatingLaws.lean](Rubin/FirstOrderAlternatingLaws.lean) | Independence of high orbit coordinates under the finite group hypotheses and an \(S_m\)-law attaining any prescribed value in \(A_{m+1}\). |
+| [FirstOrderAlternatingWidth.lean](Rubin/FirstOrderAlternatingWidth.lean) | Block-diagonal word evaluation, the batch-size bound, and the fixed-length word template under layer decomposition and padding hypotheses. |
+| [FirstOrderPeriodic.lean](Rubin/FirstOrderPeriodic.lean) and [FirstOrderUniformBound.lean](Rubin/FirstOrderUniformBound.lean) | Finite-index exponent correction and the quantitative passage from \(J\) orbit-level factors to \(4Jk\) point-level factors, where \(k\) depends on the finite perfect section group. |
+| [FirstOrderLocalCommutation.lean](Rubin/FirstOrderLocalCommutation.lean) | Brix–Bruce's coordinate window calculation, its change-site identity, the shift-equivariance bridge, and the finite-group obstruction from a centerless simple perfect normal subgroup. |
+| [FirstOrderMarkers.lean](Rubin/FirstOrderMarkers.lean) | Nearest-marker cells, grouped slot permutations, evenness for odd-order translations, and the exact near/far residual in an independent-label skew product. |
+
+The six-layer permutation decomposition, the geometric padding of triples, and the SFT results giving the actual sections, relative extensions, and deep-run decomposition are supplied in the paper. The parameter-free kernel definition by compactness is also a paper result.
+
+The new files use Lean 4.35.0 and Mathlib revision
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. Compilation used the
+AgentFormers Lean workstation.
+
 ## Lean proof status
 
 The paper proves reconstruction from the central quotients and gives an exact spatiality corollary for finite-index subgroups of derived terms. The current Lean result is conditional. `ReconstructionAssembly.conditional_reconstruction_mixing_sft_infinite` proves that an ambient extension of a suitably marked map implements the given quotient isomorphism. Its inputs still include the marked map, transport and uniqueness of markings, and the ambient extension.

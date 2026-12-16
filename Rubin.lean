@@ -20,5 +20,13 @@ import Rubin.BrixBruceNormalization
 import Rubin.BrixBruce
 import Rubin.BrixBruceBridge
 import Rubin.BrixBruceWindowRecoding
+import Rubin.FirstOrderSFT
+import Rubin.FirstOrderAlternatingLaws
+import Rubin.FirstOrderAlternatingWidth
+import Rubin.FirstOrderPeriodic
+import Rubin.FirstOrderUniformBound
+import Rubin.FirstOrderLocalCommutation
+import Rubin.FirstOrderMarkers
+import Rubin.FirstOrderSFTAssembly
 
 /-! Entry point for the Lean formalization of mixing SFT reconstruction. -/
